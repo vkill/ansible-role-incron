@@ -21,7 +21,7 @@
 - name: Force incron install if the version numbers do not match
   set_fact:
     incron_reinstall_from_source: true
-  when: 'incron_install_from_source_force_update and (incron_installed_version|success and (incron_installed_version.stderr | regex_replace("^.*?([0-9\.]+)$", "\\1") | version_compare(incron_source_version, operator="!=")))'
+  when: 'incron_install_from_source_force_update and (incron_installed_version|success and (incron_installed_version.stderr | regex_replace("^.*?([0-9\.]+)$", "\\1") is version(incron_source_version, operator="!=")))'
 
 - name: Download incron
   get_url:

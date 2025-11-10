@@ -13,7 +13,7 @@
 #
 # NOTICE: disable install from source
 #
-# - include: install-from-source.yml
+# - include_tasks: install-from-source.yml
 #   when: incron_install_from_source == true
 
 - name: Ensure Incron is running and enabled as configured.
